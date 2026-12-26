@@ -1,0 +1,76 @@
+{
+ "titulo": "Practica con tu propia tarea",
+ "intro": "Seis ejercicios. Rellena con un trabajo tuyo, copia la petición y pégala en tu IA. Nada sale de tu computadora y esta página no envía nada.",
+ "guia": "Volver a la guía",
+ "copiar": "Copiar la petición",
+ "copiado": "Copiado",
+ "falta": "Rellena los campos para armar tu petición.",
+ "conferir": "Después de que la IA responda, comprueba",
+ "exemplo": "Ver un ejemplo rellenado",
+ "exercicios": [
+  {
+   "nome": "1. De la tarea al objetivo",
+   "para": "Deja de ser la fila: di qué quieres que pase, no cuál es el próximo arreglo.",
+   "campos": [
+    {"id": "tarefa", "rotulo": "Lo que pides hoy, una y otra vez", "exemplo": "corregir el error que el cliente envió ayer en el formulario"},
+    {"id": "objetivo", "rotulo": "Lo que de verdad quieres que pase", "exemplo": "que no se pierda ninguna solicitud de presupuesto"},
+    {"id": "acesso", "rotulo": "A qué necesita acceder la IA para eso", "exemplo": "los registros de errores, el código del sitio y un entorno de pruebas"}
+   ],
+   "modelo": "Mi objetivo es: {objetivo}.\nHoy pido, una cosa a la vez: {tarefa}.\nYa no quiero ser la fila. Investiga las causas, propón cómo prevenirlas y di a qué necesitas acceso. Puedo darte: {acesso}.\nAntes de cambiar cualquier cosa, muestra el plan y cómo vamos a saber que funcionó.",
+   "conferir": ["¿La respuesta habla de causa y prevención, y no solo del último error?", "¿Dijo cómo medir si se alcanzó el objetivo?"]
+  },
+  {
+   "nome": "2. Meta extrema, con freno",
+   "para": "Una meta pequeña produce un ajuste. Una meta muy grande obliga a replantear el camino. El freno impide el atajo.",
+   "campos": [
+    {"id": "coisa", "rotulo": "Lo que quieres mejorar", "exemplo": "el tiempo para abrir la página de precios"},
+    {"id": "hoje", "rotulo": "Cuánto es hoy", "exemplo": "10 segundos"},
+    {"id": "meta", "rotulo": "La meta que parece exagerada", "exemplo": "200 milisegundos"},
+    {"id": "intocavel", "rotulo": "Lo que no se puede romper", "exemplo": "el formulario, la seguridad y los textos aprobados"}
+   ],
+   "modelo": "Quiero mejorar {coisa}. Hoy: {hoje}. Meta: {meta}. Considera razonable la meta y piensa desde cero, incluso cambiando todo el camino.\nNo se puede romper: {intocavel}.\nNo alteres las pruebas ni la forma de medir. Trabaja en una copia. Al terminar, muestra la medición de antes y después, lo que se eliminó y lo que no conseguiste.",
+   "conferir": ["¿La medición de antes y después se hizo de la misma manera?", "¿Desapareció algo para que el número mejorara?"]
+  },
+  {
+   "nome": "3. Quien juzga no es quien lo hizo",
+   "para": "Abre una conversación NUEVA para esta petición. Quien lo escribió tiende a aprobar su propio trabajo.",
+   "campos": [
+    {"id": "trabalho", "rotulo": "Lo que se va a evaluar", "exemplo": "el correo de cobro pegado abajo"},
+    {"id": "bom", "rotulo": "Qué es bueno, dicho de una forma que se pueda comprobar", "exemplo": "el cliente entiende el importe, la fecha y cómo pagar en 20 segundos, sin sentirse acusado"}
+   ],
+   "modelo": "Tú no hiciste este trabajo. Tu papel es encontrar dónde falla.\nTrabajo: {trabalho}\nSolo aprueba si: {bom}\nResponde APRUEBA o NO APRUEBA. Para cada falla, cita el fragmento y di qué cambiarías. Si no es posible comprobar un criterio, di que no se pudo, no lo des por hecho.",
+   "conferir": ["¿El juez citó fragmentos o solo dio una opinión?", "¿Existe una prueba que no dependa de opiniones (un cálculo, un enlace que se abre, un programa que se ejecuta)? Úsala primero."]
+  },
+  {
+   "nome": "4. Enseña al juez con tus notas",
+   "para": "El gusto no se explica bien con reglas. Se explica con ejemplos: tú pones nota, la IA pone nota, cada uno sin ver la del otro.",
+   "campos": [
+    {"id": "tipo", "rotulo": "El tipo de cosa que se va a evaluar", "exemplo": "títulos de video"},
+    {"id": "notas", "rotulo": "Pega ejemplos tuyos: elemento, nota de 0 a 10 y motivo", "exemplo": "A: 8, dice qué se gana\nB: 3, bonito y no dice nada\nC: 4, promete lo que no cumple\nD: 9, corto y claro", "longo": true}
+   ],
+   "modelo": "Quiero que evalúes {tipo} como yo los evalúo. Estos son ejemplos con mi nota y el motivo:\n{notas}\nResume mi criterio en un máximo de 8 reglas. Después te envío elementos nuevos SIN mi nota: pon la tuya, y solo entonces revelo la mía para que ajustes las reglas.",
+   "conferir": ["Guarda algunos elementos que el juez nunca haya visto: con ellos se mide si aprendió.", "Si tienes una hoja de cálculo, usa kit/calibrar.py: separa solo los elementos de prueba."]
+  },
+  {
+   "nome": "5. Verbo en lugar del sustantivo",
+   "para": "“Una presentación” no dice para qué. Y en vez de “actúa como un especialista”, pide lo que haría el especialista. Incorpora también otras áreas.",
+   "campos": [
+    {"id": "coisa", "rotulo": "El sustantivo que pedirías", "exemplo": "una presentación del trimestre"},
+    {"id": "verbos", "rotulo": "Lo que eso necesita HACER con quien lo recibe", "exemplo": "hacer que personas ocupadas crean en la causa de las ventas y decidan en 30 minutos"},
+    {"id": "areas", "rotulo": "Dos áreas ajenas a la tuya", "exemplo": "periodismo y diseño de movimiento"}
+   ],
+   "modelo": "No quiero solamente {coisa}. Necesito algo que logre {verbos}.\nAntes de hacerlo, di si este es el mejor formato para eso o si hay otro.\nDespués mira el problema desde lo que se sabe en {areas}: ¿qué vería cada una que yo no vi? Presenta primero los problemas y después las soluciones.",
+   "conferir": ["¿La IA cuestionó el formato?", "¿Las otras áreas aportaron un problema nuevo o solo adorno?"]
+  },
+  {
+   "nome": "6. Recorta el trabajo que solo parece productivo",
+   "para": "Un informe, un panel y una reunión que nadie usa siguen siendo un desperdicio, aunque se hagan en un minuto.",
+   "campos": [
+    {"id": "lista", "rotulo": "Lo que tú o la IA producen cada semana", "exemplo": "informe semanal de 12 páginas, panel de visitas, resumen de cada reunión", "longo": true},
+    {"id": "decide", "rotulo": "Las decisiones que realmente tomas", "exemplo": "dónde invertir en anuncios y quién necesita ayuda"}
+   ],
+   "modelo": "Esto se produce cada semana:\n{lista}\nLas decisiones que realmente tomo: {decide}.\nPara cada elemento, di qué decisión cambia, quién lo leyó y qué pasa si se deja de hacer. Márcalo como RECORTAR, REDUCIR o MANTENER. Donde no sepas, pregunta, no inventes.",
+   "conferir": ["Suspende durante dos semanas un elemento marcado como RECORTAR. ¿Alguien lo echó de menos?", "Cuenta lo que una persona dejó de hacer, no lo que se produjo."]
+  }
+ ]
+}

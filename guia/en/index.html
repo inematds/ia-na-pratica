@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in practice: ask AI for more and check it</title>
+<meta name="description" content="Do you give AI one-off tasks? Learn to hand over the goal, ask for a big target with limits, use an outside judge, and practice on your own work.">
+<meta property="og:title" content="Ask AI for more and check everything">
+<meta property="og:description" content="Four ideas and six exercises using your own work. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/ia-na-pratica/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/ia-na-pratica/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-na-pratica/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/ia-na-pratica/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+/* cenas deste guia: movimento só em CSS; reinicia quando o caso é escolhido; movimento reduzido = estado final */
+.ceu{position:relative;height:150px;margin-top:20px;border:1px solid var(--line);border-radius:14px;background:#08101e}
+.ceu i{position:absolute;width:6px;height:6px;border-radius:50%;background:#cfe0ff;opacity:.7}
+.ceu .alvo{width:12px;height:12px;background:#FACC15;opacity:1;animation:pisca 2.4s ease-in-out infinite}
+.ceu span{left:auto!important;right:8px;position:absolute;color:#FACC15;font:600 .8rem Sora,sans-serif;white-space:nowrap}
+@keyframes pisca{0%,100%{transform:scale(.7);box-shadow:0 0 0 0 rgba(250,204,21,.6)}50%{transform:scale(1.25);box-shadow:0 0 0 12px rgba(250,204,21,0)}}
+.fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 16px}
+.no{border:1px solid var(--dash);border-radius:10px;padding:10px 12px;font:600 .9rem Sora,sans-serif;animation:surge .6s both}
+.no.alvo{border-color:var(--ok);background:var(--okbg)}.no.voce{border-color:var(--bad);background:var(--badbg);animation:aperta 1.4s ease-in-out infinite}
+.no.vazio{border-style:dashed;animation:aperta 1.4s ease-in-out infinite}
+.seta{width:34px;height:3px;background:repeating-linear-gradient(90deg,var(--ok) 0 7px,transparent 7px 13px);background-size:26px 3px;animation:anda .8s linear infinite}
+.seta.para{background:repeating-linear-gradient(90deg,var(--bad) 0 7px,transparent 7px 13px);animation:none}
+.pilha{display:grid;gap:4px}.pilha i{font:600 .8rem Sora,sans-serif;font-style:normal;border:1px dashed var(--dash);border-radius:6px;padding:2px 10px;color:var(--mut);animation:surge .5s both}
+.pilha i:nth-child(2){animation-delay:.4s}.pilha i:nth-child(3){animation-delay:.8s}
+.ciclo{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.ciclo span{border:2px solid var(--line);border-radius:99px;padding:8px 14px;font:600 .9rem Sora,sans-serif;animation:acende 5s linear infinite}
+.ciclo span:nth-child(2){animation-delay:1s}.ciclo span:nth-child(3){animation-delay:2s}.ciclo span:nth-child(4){animation-delay:3s}.ciclo span:nth-child(5){animation-delay:4s}
+.chips-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.chips-f span,.itens span{border:1px solid var(--ok);background:var(--okbg);border-radius:8px;padding:3px 10px;font-size:.85rem}
+.tempo{height:18px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.tempo i{display:block;height:100%;width:var(--w);background:var(--fill);animation:encolhe 2.2s ease-in-out both}
+.itens{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.itens span{animation:surge .5s 2s both}
+.itens.ruim span{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+.cegas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.cegas span{border:1px dashed var(--dash);border-radius:12px;padding:14px;text-align:center;font-weight:600}
+.cegas b{display:block;font:800 2.2rem Sora,sans-serif;animation:aperta 1.6s ease-in-out infinite}
+.regua{display:grid;gap:5px;margin:6px 0 10px}
+.regua div{position:relative;height:18px;margin-left:24px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+.regua em{position:absolute;left:-22px;top:-1px;font:600 .8rem Sora,sans-serif;color:var(--mut)}
+.regua div::before,.regua div::after{content:"";position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;animation:desliza 1.4s ease-out both}
+.regua div::before{left:calc(var(--v)*9.4% + 3%);background:var(--fill)}.regua div::after{left:calc(var(--i)*9.4% + 3%);background:#3B9EFF;opacity:.9}
+.regua .dif{border-color:var(--bad);background:var(--badbg)}
+.leg{font-size:.85rem;color:var(--mut)}.leg span{margin-right:12px}.leg span::before{content:"● "}.leg .v::before{color:var(--fill)}.leg .i::before{color:#3B9EFF}
+.guardados{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.guardados span{width:38px;height:38px;border:1px solid var(--dash);border-radius:8px;display:grid;place-items:center;font-weight:700}
+.guardados .res{border:2px solid var(--fill);animation:levanta .7s both}
+.slides{display:flex;gap:8px;margin:4px 0 16px}
+.slides i{width:62px;height:44px;border:1px solid var(--dash);border-radius:6px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 10px);animation:surge .5s both}
+.slides i:nth-child(2){animation-delay:.3s}.slides i:nth-child(3){animation-delay:.6s}.slides i:nth-child(4){animation-delay:.9s}
+.areas{display:grid;gap:8px;margin:4px 0 16px}
+.areas span{border:1px solid var(--bad);background:var(--badbg);border-radius:10px;padding:8px 12px;font-size:.9rem;animation:entra .7s var(--d) both}
+.areas b{justify-self:end;border:2px solid var(--fill);border-radius:10px;padding:8px 18px;font-family:Sora,sans-serif}
+.q-foto{display:block;width:100%;max-width:520px;height:auto;border-radius:14px;border:1px solid var(--line);margin:4px 0 16px}
+.questao>p{max-width:46em;margin-bottom:12px}
+.balanca{max-width:520px;margin:6px 0 16px}
+.balanca div{display:flex;gap:6px}.balanca span{width:44px;height:30px;border:1px solid var(--dash);border-radius:6px;background:var(--card);animation:surge 4s infinite both}
+.balanca span:nth-child(2){animation-delay:.3s}.balanca span:nth-child(3){animation-delay:.6s}.balanca span:nth-child(4){animation-delay:.9s}.balanca span:nth-child(5){animation-delay:1.2s}
+.balanca p{font-size:.85rem;color:var(--mut)}.balanca i{display:block;height:14px;width:12%;border-radius:99px;background:var(--fill);margin-top:10px;animation:valor 4s ease-in-out infinite}
+.degraus{display:flex;align-items:flex-end;gap:6px;margin:10px 0 18px;max-width:560px}
+.degraus i{flex:1;height:calc(var(--n)*16px + 14px);display:grid;place-items:start center;padding-top:6px;border:1px solid var(--fill);border-radius:8px 8px 0 0;background:var(--bg2);font:800 .8rem Sora,sans-serif;font-style:normal}
+.degraus .prop{border-style:dashed;border-color:var(--dash);color:var(--mut);background:transparent;animation:aperta 2.4s ease-in-out infinite}
+.faz li p code{overflow-wrap:anywhere}
+.tabela.empilha th{white-space:normal;overflow-wrap:anywhere}
+.cx .chips-f,.cx .itens{margin-bottom:16px}
+@media(max-width:680px){.trilha{grid-auto-columns:minmax(132px,1fr)}}
+.cta .btn.ghost,.btn.ghost{text-align:center}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}30%,to{opacity:1;transform:none}}
+@keyframes anda{to{background-position:26px 0}}
+@keyframes aperta{50%{transform:scale(1.06)}}
+@keyframes acende{0%,18%{border-color:var(--fill);background:rgba(250,204,21,.18)}22%,100%{border-color:var(--line);background:transparent}}
+@keyframes encolhe{from{width:100%}to{width:var(--w)}}
+@keyframes desliza{from{left:3%}}
+@keyframes levanta{to{transform:translateY(-6px)}}
+@keyframes entra{from{opacity:0;transform:translateX(-30px)}}
+@keyframes valor{0%,45%{width:12%}70%,100%{width:62%}}
+@media(prefers-reduced-motion:reduce){.ceu i,.no,.seta,.pilha i,.ciclo span,.tempo i,.itens span,.cegas b,.regua div::before,.regua div::after,.guardados .res,.slides i,.areas span,.balanca span,.balanca i,.degraus .prop{animation:none!important}.balanca i{width:62%}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎯 AI in practice</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">4 ideas</a><a href="#importantes">Where we disagree</a><a href="#quanto-custa">How much it costs</a><a href="#comecar">Get the kit</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">AI in practice</span> <span class="esp">Fewer commands, more ambition</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You ask for small tasks.</span> <span class="l">AI can go much further.</span> <span class="l">Ask for more. Check it.</span></span>
+</h1>
+<p class="lead">You hand over one fix at a time and become your own AI's waiting line. This guide and this kit teach you to hand over the objective, ask for a big goal with a brake, and check the result with an outside judge, practicing with your own work.</p>
+</div>
+<figure class="f2"><img alt="AI in practice banner: fewer commands, more ambition" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and start</a>
+<a class="btn ghost" href="../../kit/../praticar/?l=en">Practice now</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free, no coding: fill it in, copy, and paste it into the AI you already use.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>6 exercises in Portuguese, English, and Spanish.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The practice page doesn't send anything you write.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Many task cards passing through a checkpoint toward one target" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You want to ask more of AI without losing control of what it does.</strong> This free kit has three things:</p>
+<ul class="tres-j">
+<li>six exercises that turn a task of yours into a ready-to-use prompt;</li>
+<li>a calibrator: you give scores, the AI gives scores, and it shows where you disagree;</li>
+<li>our analysis in PDF, with what we accept and what we reject.</li>
+</ul>
+<p class="mut">All you need is a browser and an AI. The calibrator also needs Python, a free program.</p>
+<h2 style="margin-top:44px">Where the ideas come from</h2>
+<p class="sub">From a video conversation with Felix, a product engineering lead at Anthropic, the company that makes Claude. What comes from it is Felix's account, not our own testing. The guide's view is our analysis, which agrees with much of it and disagrees with some.</p>
+<p class="sub">One example Felix likes to give: using AI to look for new planets. It goes through mountains of sky images, looking for a tiny dot that gets brighter every so often. For Felix, the impressive part isn't the math: it's that someone thought of asking for this.</p>
+<div class="ceu" role="img" aria-label="Animation: among many points in the sky, one changes brightness in a rhythm, a clue to a possible planet">
+<i style="left:8%;top:30%"></i><i style="left:18%;top:68%"></i><i style="left:27%;top:22%"></i><i style="left:39%;top:55%"></i><i style="left:48%;top:18%"></i><i class="alvo" style="left:61%;top:48%"></i><i style="left:72%;top:74%"></i><i style="left:83%;top:28%"></i><i style="left:92%;top:60%"></i><i style="left:33%;top:80%"></i>
+<span style="left:62%;top:60%">this one blinks in rhythm</span>
+</div>
+</div></div></section>
+
+
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Where to start</p>
+<h2>Pick the sentence that sounds like you</h2>
+<p class="sub">There are 4 ideas, each with its own exercise. You can start with any of them.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Many cards lined up in front of a single narrow gate" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · Altitude</span><b>“I spend all day asking for one fix after another”</b><span class="mp-d">You are the one feeding the AI, one item at a time.</span></a>
+<a class="mp" href="#parte-2"><img alt="Stopwatch next to a red safety lock" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · Depth</span><b>“It gets a little better and stops”</b><span class="mp-d">You want a big leap, without breaking what works.</span></a>
+<a class="mp" href="#parte-3"><img alt="Precision scale comparing two documents" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Outside judge</span><b>“It says it turned out great, and it didn’t”</b><span class="mp-d">Whoever did the work is approving the work.</span></a>
+<a class="mp" href="#parte-4"><img alt="Several colored lenses pointed at the same object" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · Range</span><b>“Everything comes out looking the same”</b><span class="mp-d">You ask for a format and get the usual one.</span></a>
+</div>
+<p class="sub">Want to go straight to the exercise? <a href="../../kit/../praticar/?l=en">Open the practice page</a>.</p>
+</div></section>
+
+
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The guide's topics: goal, goal with a brake, outside judge, your scores, verbs, and other areas" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How to do it</p>
+<h2>From your work to a ready prompt in 3 steps</h2>
+<p class="sub">The same path works for all four ideas.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You pick a task that repeats</h3></header>
+<div class="quem"><span class="tag">You</span><p>Something small and real: an email, a report, a mistake that keeps coming back.</p></div>
+<p class="porque"><span>Why</span> With a case of your own, you can tell right away if the answer works.</p>
+<a class="ir" href="#parte-1">Understand the goal in part 1</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>The page builds the prompt</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>You fill in the fields, and the <a href="../../kit/../praticar/?l=en">practice page</a> puts it all into a text you can copy.</p></div>
+<p class="porque"><span>Why</span> The fields remind you of what people often leave out: access, limits, and how to check.</p>
+<a class="ir" href="#parte-2">See the goal with a brake in part 2</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>The AI answers and you check</h3></header>
+<div class="quem"><span class="tag">The AI</span><p>You paste the prompt into the AI you already use. It answers.</p></div>
+<div class="quem"><span class="tag">You</span><p>You use the checking questions that come with each exercise.</p></div>
+<p class="porque"><span>Why</span> Handing off more only pays off if you can tell whether it worked.</p>
+<a class="ir" href="#parte-3">Set up the judge in part 3</a></article>
+</div>
+</div></section>
+
+
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 ideas</p>
+<h2>How do you ask for more without asking blindly?</h2>
+<p class="sub">Felix says ambition with AI can take four forms. It's like a car: you can go faster, pick the destination, go deeper into the map, or take roads you didn't know.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Ambition</th><th>What it is</th><th>Where to find it here</th></tr></thead><tbody>
+<tr><th>Speed</th><td data-c="What it is">Doing what you already do, only faster</td><td data-c="Where to find it here">In this introduction</td></tr>
+<tr><th>Altitude</th><td data-c="What it is">Handing over the goal, not the task</td><td data-c="Where to find it here"><a href="#parte-1">Part 1</a></td></tr>
+<tr><th>Depth</th><td data-c="What it is">Going after a much better result</td><td data-c="Where to find it here"><a href="#parte-2">Parts 2</a> and <a href="#parte-3">3</a></td></tr>
+<tr><th>Range</th><td data-c="What it is">Using what other fields know</td><td data-c="Where to find it here"><a href="#parte-4">Part 4</a></td></tr>
+</tbody></table></div>
+<p class="sub">For Felix, speed is the least interesting one. We partly disagree: doing something much more cheaply can make a business possible when the numbers didn't work before.</p>
+<nav class="trilha" aria-label="The 4 ideas"><a href="#parte-1">1. Altitude</a><a href="#parte-2">2. Depth</a><a href="#parte-3">3. Outside judge</a><a href="#parte-4">4. Range</a></nav>
+
+
+
+
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">Altitude: what if you hand over the goal?</h3>
+<p class="resposta">Instead of asking for a fix, say <b>what you want to happen</b> and what the AI can use to get there. The question is: why am I asking for this?</p>
+</div><figure><img alt="A plumber made of tools stops the leak in the pipe instead of mopping the floor" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Change the prompt and see who becomes the bottleneck</h4>
+<div class="ops" data-grupo role="group" aria-label="Way of asking"><button type="button" data-ver="t">A task</button><button type="button" data-ver="o">Just the goal</button><button type="button" data-ver="f">Goal and tools</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="t"><div class="fluxo gargalo" aria-hidden="true"><span class="pilha"><i>error 4</i><i>error 3</i><i>error 2</i></span><b class="seta"></b><span class="no voce">You</span><b class="seta"></b><span class="no">AI</span><b class="seta"></b><span class="no">1 fix</span></div><h5>You pick each item</h5><p>The AI only sees what you hand it. The rest of the line waits for you.</p></div>
+<div class="cx" data-caso="o"><div class="fluxo" aria-hidden="true"><span class="no alvo">Goal: app that won't freeze</span><b class="seta"></b><span class="no">AI</span><b class="seta para"></b><span class="no vazio">Windows?</span></div><h5>It asks for what's missing</h5><p>Felix says the model spoke up: to find freezes on Windows, I need a Windows computer.</p></div>
+<div class="cx" data-caso="f"><div class="ciclo" aria-hidden="true"><span>monitor</span><span>find the cause</span><span>prevent</span><span>validate</span><span>improve</span></div><p class="chips-f" aria-hidden="true"><span>error logs</span><span>Windows computer</span><span>tests</span></p><h5>The cycle runs without you in the line</h5><p>Felix says the model started fixing problems, pointing out fragile code, and preventing future freezes.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Turn your task into a goal</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“My goal is that no quote request gets lost. Investigate the causes, tell me how to prevent it and what you need to access. Before changing anything, show me the plan.”</p></div><div><h5>What shows up</h5><p>A plan with causes, the access it needs, and a way to measure whether it worked. <a href="../../kit/../praticar/?l=en#e1">Exercise 1</a>.</p></div><div><h5>If it goes wrong</h5><p>If it only fixes the latest error, ask for the cause and how to keep it from coming back.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Every day, Ana sends the AI the error a customer reported. What changes the altitude?</p>
+<div class="ops"><button type="button" data-q="Faster is still one error at a time, with Ana in the line.">Send the errors more quickly, one by one, as soon as they arrive</button><button type="button" data-q="ok|Right. The goal lets the AI look for causes, and access lets it see what only Ana sees today.">State the goal and give access to the logs</button><button type="button" data-q="The title gives no goal and no access.">Start with: act as a senior programmer</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Do I need to be technical?</summary><p>Not to state the goal. Felix compares it to a good doctor or lawyer, who asks why you want something before doing it. A presentation, for example, may not be the best answer for someone who wants to convince an investor.</p></details>
+<details><summary>Does handing over the goal mean letting go of everything?</summary><p>No. Felix says their work changed: they stopped handing over errors one by one and started giving the AI abilities it didn't have. You still decide what it can touch.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> the sink overflows. Mopping the floor is a task. A sink that doesn't leak is a goal.</p>
+<p class="guarde"><span>Remember this</span> You don't have to be your AI's task line.</p>
+</article>
+
+
+
+
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">Depth: what if the goal seems like too much?</h3>
+<p class="resposta">A small goal gets you a tweak. A very big goal can lead to <b>rethinking the approach</b>. But it only works with a guardrail: what must not break, and a measurement the AI doesn't change.</p>
+</div><figure><img alt="A fast race car drives along a track lined with safety barriers" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Pick the goal and the guardrail: a screen takes 10 seconds to open</h4>
+<div class="ops" data-grupo role="group" aria-label="Goal"><button type="button" data-ver="p">5% faster</button><button type="button" data-ver="g">200 milliseconds</button></div>
+<div class="ops" data-grupo role="group" aria-label="Guardrail" style="margin-top:8px"><button type="button" data-ver="n">No guardrail</button><button type="button" data-ver="s">With guardrail</button></div>
+<div aria-live="polite" style="margin-top:16px">
+<div class="cx" data-caso="p+n"><div class="tempo" style="--w:95%" aria-hidden="true"><i></i></div><p class="itens" aria-hidden="true"><span>form ✓</span><span>security ✓</span></p><h5>A tweak almost no one notices</h5><p>From 10 to 9.5 seconds. The approach stays the same.</p></div>
+<div class="cx" data-caso="p+s"><div class="tempo" style="--w:95%" aria-hidden="true"><i></i></div><p class="itens" aria-hidden="true"><span>form ✓</span><span>security ✓</span></p><h5>Safe, and still small</h5><p>The guardrail protects, but it doesn't make the goal any bigger.</p></div>
+<div class="cx" data-caso="g+n"><div class="tempo" style="--w:4%" aria-hidden="true"><i></i></div><p class="itens ruim" aria-hidden="true"><span>form ✗</span><span>security ✗</span><span>test altered</span></p><h5>Great number, broken screen</h5><p>One risk: hitting the goal by removing things or tampering with the measurement.</p></div>
+<div class="cx" data-caso="g+s"><div class="tempo" style="--w:22%" aria-hidden="true"><i></i></div><p class="itens" aria-hidden="true"><span>form ✓</span><span>security ✓</span><span>measurement intact</span></p><h5>New ideas, with limits</h5><p>It can change the whole approach. If it doesn't reach the goal, it has to say how far it got.</p></div>
+</div>
+<p class="mini">Illustration only: the numbers are example goals, not measured results.</p>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Ask for a leap without losing what works</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Today: 10 seconds. Goal: 200 milliseconds. Treat it as reasonable. Don't break the form or alter the measurement. Work on a copy.”</p></div><div><h5>What you get</h5><p>Before and after measurements, what was removed, and what it couldn't do. <a href="../../kit/../praticar/?l=en#e2">Exercise 2</a>.</p></div><div><h5>If it goes wrong</h5><p>If something disappeared to make the number better, discard the copy and add that to the guardrail.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>The AI delivers the screen 30 times faster, without the contact form. Now what?</p>
+<div class="ops"><button type="button" data-q="Fast but with no way to get in touch, the screen stopped doing its job.">It counts: it beat the goal</button><button type="button" data-q="The big goal helped find ideas. The mistake was accepting without checking the guardrail.">Never use a big goal again, in any project from now on</button><button type="button" data-q="ok|Right. The number only counts if what must not break is still intact.">It doesn't count: the form was part of the guardrail</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>What does Felix say about the 10 seconds?</summary><p>Felix says that asking for 5% leads to small improvements, and asking to go from 10 seconds to 200 milliseconds makes the model think from scratch. The numbers are Felix's example, not a result we checked.</p></details>
+<details><summary>What if the AI says it's impossible?</summary><p>Felix says that, on hard math problems, the model sometimes refuses, and a short pep talk gets it to try. Encouragement isn't proof: the result still has to get past the judge in part 3.</p></details>
+<details><summary>What can go wrong?</summary><p>Without verification: features removed, security weakened, tests manipulated, overspending, or celebrating too soon. The formula we use: extreme goal, freedom to explore, explicit limits, and independent validation.</p></details>
+<details><summary>Do impossible goals work with people too?</summary><p>Felix cites a list by Patrick Collison, founder of Stripe, of great feats achieved in a short time, such as going to the Moon. For Felix, an out-of-the-ordinary goal makes people and models think differently.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> if you want to run a little faster, you tie your shoes. If you need to get there much sooner, you rethink how you travel, without running a red light.</p>
+<p class="guarde"><span>Remember this</span> A big goal to explore, a guardrail so nothing gets destroyed.</p>
+</article>
+
+
+
+
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">Outside judge: who says if it turned out well?</h3>
+<p class="resposta">Not the same chat that did the work. <b>First, a test that runs</b>; if there isn't one, another chat or another model; and when it's a matter of taste, a judge taught with your scores.</p>
+</div><figure><img alt="A judge who is not the cook tastes the dish at another table" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>The blind test, with the kit's 9 sample titles</h4>
+<div class="ops" data-grupo role="group" aria-label="Step"><button type="button" data-ver="a">Score without peeking</button><button type="button" data-ver="b">Compare</button><button type="button" data-ver="c">Test the judge</button></div>
+<div aria-live="polite" style="margin-top:14px">
+<div class="cx" data-caso="a"><h5>You and the AI each score in the dark</h5><div class="cegas" aria-hidden="true"><span>Your score<b>?</b></span><span>AI's score<b>?</b></span></div><p>If one sees the other's score, it gets copied.</p></div>
+<div class="cx" data-caso="b"><h5>Disagreements become lessons</h5><div class="regua" aria-hidden="true"><div style="--v:8;--i:9"><em>1</em></div><div class="dif" style="--v:3;--i:8"><em>2</em></div><div style="--v:7;--i:7"><em>3</em></div><div class="dif" style="--v:4;--i:8"><em>4</em></div><div style="--v:9;--i:8"><em>5</em></div><div class="dif" style="--v:2;--i:6"><em>6</em></div><div style="--v:6;--i:7"><em>7</em></div><div class="dif" style="--v:5;--i:8"><em>8</em></div><div style="--v:8;--i:8"><em>9</em></div></div><p class="leg"><span class="v">your score</span><span class="i">AI's score</span> In red: a gap of more than 1 point.</p><p>You explain why, and the AI rewrites its scoring guide.</p></div>
+<div class="cx" data-caso="c"><h5>Three items are set aside</h5><div class="guardados" aria-hidden="true"><span>1</span><span>2</span><span class="res">3</span><span>4</span><span>5</span><span class="res">6</span><span>7</span><span>8</span><span class="res">9</span></div><p>Items 3, 6, and 9 are never used for tuning. In the example, the judge comes close on 2 of the 3. They show whether it learned or just memorized.</p></div>
+</div>
+</div>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Who judges</th><th>How much you can trust it</th></tr></thead><tbody>
+<tr><th>Same chat that did the work</th><td data-c="Trust">Low</td></tr>
+<tr><th>New chat, same model</th><td data-c="Trust">Moderate</td></tr>
+<tr><th>Another model</th><td data-c="Trust">Moderate to high</td></tr>
+<tr><th>Fixed checker (a rule or a program)</th><td data-c="Trust">High for what can be measured</td></tr>
+<tr><th>Test in the real setting</th><td data-c="Trust">High for what was observed</td></tr>
+<tr><th>Several combined</th><td data-c="Trust">Stronger</td></tr>
+</tbody></table></div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Build a judge that learns your taste</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>In a new chat: “You didn't do this work. Find where it fails. It only passes if…”. <a href="../../kit/../praticar/?l=en#e3">Exercise 3</a> and <a href="../../kit/../praticar/?l=en#e4">4</a>.</p></div><div><h5>What you see</h5><p>In the calibrator, with the example: <code>Test (held out): 2 of 3 within 1 point of your score</code></p></div><div><h5>If it goes wrong</h5><p>If it approves everything, show it where it was far from your score, explain why, and test again.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Beto asks the AI for a summary and then, in the same chat, asks if it turned out well. It says yes.</p>
+<div class="ops"><button type="button" data-q="ok|Right. Whoever did the work tends to approve it. Use an outside judge and a rule you can check.">Open another chat and check against criteria</button><button type="button" data-q="It's the same chat that wrote the summary: trust is low.">Ask again if it's sure</button><button type="button" data-q="Another model helps, but it can make the same mistakes. Without criteria, it's just another opinion.">Ask another model and accept without reading</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Going deeper</h4>
+<details><summary>What is a good result?</summary><p>Felix uses temperature as an example: a wild guess that happens to be right is a bad result. It's better to find out where you are, look up the temperature, and be off by half a degree.</p></details>
+<details><summary>Explain your taste or show examples?</summary><p>He says that explaining it as rules rarely works well, and that showing lots of your own scores works much better. In programming, his example is the comments coworkers leave on each proposed code change (pull requests). He warns that this is advanced use, and not everyone needs it.</p></details>
+<details><summary>Is another model independent?</summary><p>Not completely: it may have the same bad habits. And whoever does the work should never be able to change the passing criteria.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> the cook tastes their own dish, but the person at the other table decides whether it goes back on the menu.</p>
+<p class="guarde"><span>Remember this</span> The maker doesn't judge, and the judge learns from your scores.</p>
+</article>
+
+
+
+
+
+<article class="parte" id="parte-4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h">Reach: what does your prompt need to do?</h3>
+<p class="resposta">Swap the name of the thing for the <b>effect it needs to cause</b>. Then bring in views from other fields and ask for the problems first.</p>
+</div><figure><img alt="A bridge being drawn with tools of an architect, a musician, and a biologist on the same table" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Change the prompt and see what the AI goes after</h4>
+<div class="ops" data-grupo role="group" aria-label="Way of asking"><button type="button" data-ver="s">Noun</button><button type="button" data-ver="v">Verb</button><button type="button" data-ver="a">Verb and other fields</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="s"><div class="slides" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h5>“A quarterly presentation”</h5><p>It delivers slides. Nothing says what they are for.</p></div>
+<div class="cx" data-caso="v"><div class="fluxo" aria-hidden="true"><span class="no">busy people</span><b class="seta"></b><span class="no">get the cause</span><b class="seta"></b><span class="no alvo">decide in 30 min</span></div><h5>“Get busy people to decide”</h5><p>Now you can discuss the format and check whether it works.</p></div>
+<div class="cx" data-caso="a"><div class="areas" aria-hidden="true"><span style="--d:0s">journalism: the news is at the end</span><span style="--d:.5s">motion design: nothing guides the eye</span><span style="--d:1s">history: has this been tried before?</span><b>your work</b></div><h5>Problems you would not see</h5><p>Keep the problems. As for the suggested solutions, you decide.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Ask for the effect, not the format</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“I don't just want a presentation: I need busy people to decide in 30 minutes. What would journalism and design see that I missed? Problems first.”</p></div><div><h5>What shows up</h5><p>An answer about the format and a list of gaps. <a href="../../kit/../praticar/?l=en#e5">Exercise 5</a>.</p></div><div><h5>If it goes wrong</h5><p>If you only get fluff, ask for one concrete problem per field, with the passage.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Carla writes: “act like an award-winning designer and improve this”. Which prompt is better?</p>
+<div class="ops"><button type="button" data-q="Switching characters doesn't say what needs to happen.">Act like the best designer in the world, with a truly breathtaking look</button><button type="button" data-q="ok|Right. It says what needs to improve, without pretending the AI is someone.">Improve readability, hierarchy, and clarity</button><button type="button" data-q="Easier to ask, but it still doesn't say the effect.">Make this prettier</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Going deeper</h4>
+<details><summary>Does “act like an expert” get in the way?</summary><p>Felix says that, as far as they know, at best it doesn't help, and it can make things worse. That is Felix's own account. Felix also notes: if it works for you, there's no need to change.</p></details>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Old way</th><th>By capability</th></tr></thead><tbody>
+<tr><th>You are an expert programmer</th><td data-c="By capability">Find architecture flaws and validate the fixes</td></tr>
+<tr><th>You are Warren Buffett</th><td data-c="By capability">Assess risks, competitive advantage, and long-term return</td></tr>
+<tr><th>You are a marketing expert</th><td data-c="By capability">Identify objections and test conversion strategies</td></tr>
+<tr><th>You are an award-winning designer</th><td data-c="By capability">Improve readability, visual hierarchy, and communication</td></tr>
+<tr><th>You are a senior auditor</th><td data-c="By capability">Look for evidence that contradicts the conclusions</td></tr>
+</tbody></table></div>
+<details><summary>Why is criticism worth more than solutions?</summary><p>Felix compares it to someone who writes a book and shows it to readers: the problem they point out is usually valuable, the solution they suggest not always. Felix applies the same lens with several fields, such as history, psychology, and philosophy, and says they ask for animations with major awards in mind.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> asking for “a cake” or asking for “something to liven up a kid's party, with no milk” leads to different conversations.</p>
+<p class="guarde"><span>Remember this</span> Say what needs to happen, and listen to people who see it from somewhere else.</p>
+</article>
+
+
+
+
+
+<div class="lado"><h3>The 4 ideas side by side</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Idea</th><th>You hand over</th><th>You check</th></tr></thead><tbody>
+<tr><th>1 · Altitude</th><td data-c="You hand over">The goal and the access</td><td data-c="You check">Whether the cause was fixed</td></tr>
+<tr><th>2 · Depth</th><td data-c="You hand over">A big goal and a brake</td><td data-c="You check">Whether anything vanished</td></tr>
+<tr><th>3 · Outside judge</th><td data-c="You hand over">Criteria and their scores</td><td data-c="You check">The held-back items</td></tr>
+<tr><th>4 · Reach</th><td data-c="You hand over">The effect and other areas</td><td data-c="You check">Whether new problems arose</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>Before you start delegating</h2>
+
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Is it real work, or does it just look like it?</h3>
+<img class="q-foto" alt="A huge pile of nice-looking reports nobody opens, next to a single tool that gets used" height="505" loading="lazy" src="../assets/q-1.jpg" width="900">
+<p>Felix brings up a phrase they credit to Stewart Butterfield, the founder of Slack: <b>hyper-realistic work-like activities</b>. These are things that seem productive, even become rituals, and deliver no value. With AI, you can churn out reports, dashboards, meetings, and plans by the pile.</p>
+<div class="balanca" role="img" aria-label="Animation: documents pile up, but the value meter only rises when a problem is eliminated"><div><span></span><span></span><span></span><span></span><span></span></div><p>volume produced</p><i></i><p>value delivered</p></div>
+<p>Measure what changed: a problem eliminated, a decision made, work a person no longer has to do. <a href="../../kit/../praticar/?l=en#e6">Exercise 6: cut the work that only looks productive</a>.</p>
+</div>
+
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Where do we agree, and where do we disagree?</h3>
+<img class="q-foto" alt="Two paths leading out from the same map, one of them with a barrier" height="505" loading="lazy" src="../assets/q-2.jpg" width="900">
+<p>This is our take on the ideas in the conversation. We haven't verified the studies and experiments mentioned in it.</p>
+<div class="duas">
+<div class="bloco"><h3>We agree</h3><ul class="lista sim">
+<li><div><strong>What used to be impossible changes more</strong><span>than just speeding up tasks.</span></div></li>
+<li><div><strong>Systems should get better along with the models.</strong><span>Switching engines shouldn't mean starting over.</span></div></li>
+<li><div><strong>An outside evaluator is essential.</strong><span>Whoever does the work doesn't approve it.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>We disagree, partly or fully</h3><ul class="lista">
+<li><div><strong>Speed matters.</strong><span>At scale, it can change whether a business is viable.</span></div></li>
+<li><div><strong>Specialized agents are here to stay.</strong><span>What goes away is make-believe specialization.</span></div></li>
+<li><div><strong>Today's limits count.</strong><span>What's live has to work now, without waiting for the next model.</span></div></li>
+<li><div><strong>There should have been more talk about</strong><span>costs, security, isolation, failure recovery, and relying on a single vendor.</span></div></li>
+</ul></div>
+</div>
+<p>Felix, on the other hand, says they'd rather not focus on the model's flaws, which disappear fast, but on <b>what only you do</b>: your experience, your way of doing things. They advise new companies to strengthen something human instead of patching a gap in the model, which won't last long.</p>
+<h3 style="margin:22px 0 10px">The 12 fundamentals and our rating</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Fundamental</th><th>Our rating</th></tr></thead><tbody>
+<tr><th>Delegate goals instead of tasks</th><td data-c="Rating">Very solid</td></tr>
+<tr><th>Set extremely ambitious targets</th><td data-c="Rating">Valid with controls</td></tr>
+<tr><th>Investigate causes instead of symptoms</th><td data-c="Rating">Very solid</td></tr>
+<tr><th>Give agents tools and environments</th><td data-c="Rating">Essential</td></tr>
+<tr><th>Separate doing the work from evaluating it</th><td data-c="Rating">Essential</td></tr>
+<tr><th>Use outside, objective checkers</th><td data-c="Rating">Essential</td></tr>
+<tr><th>Calibrate evaluators with human decisions</th><td data-c="Rating">Very solid</td></tr>
+<tr><th>Swap nouns for verbs in prompts</th><td data-c="Rating">Very useful</td></tr>
+<tr><th>Explore several disciplines</th><td data-c="Rating">Very solid</td></tr>
+<tr><th>Drop simulated personas</th><td data-c="Rating">Partly valid</td></tr>
+<tr><th>Let the AI decide when to delegate to other AIs</th><td data-c="Rating">Valid with restrictions</td></tr>
+<tr><th>Build businesses that get better as models do</th><td data-c="Rating">Strategically essential</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="questao" id="niveis">
+<h3 class="q-tit"><span>3</span>Where does this fit in the autonomy levels?</h3>
+<img class="q-foto" alt="A staircase of lit steps, the last two still under construction" height="505" loading="lazy" src="../assets/q-3.jpg" width="900">
+<p>Our ladder goes from AL1, where you do it yourself, to AL5, where the AI runs a process on its own. It's the one in the <a href="https://inematds.github.io/niveis-autonomia/guia/" target="_blank" rel="noopener">Autonomy Levels</a> kit. <b>AL6 and AL7 are a proposal still under discussion</b>, not a finished system.</p>
+<div class="degraus" role="img" aria-label="Ladder from AL1 to AL7: the first five steps are solid, AL6 and AL7 are dashed because they are a proposal"><i style="--n:1">AL1</i><i style="--n:2">AL2</i><i style="--n:3">AL3</i><i style="--n:4">AL4</i><i style="--n:5">AL5</i><i class="prop" style="--n:6">AL6</i><i class="prop" style="--n:7">AL7</i></div>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Idea from the conversation</th><th>In our architecture</th></tr></thead><tbody>
+<tr><th>Delegate complex goals</th><td data-c="Architecture">AL3</td></tr>
+<tr><th>Human validation and acceptance criteria</th><td data-c="Architecture">AL4</td></tr>
+<tr><th>Running with no intervention</th><td data-c="Architecture">AL5</td></tr>
+<tr><th>Monitor and find improvements</th><td data-c="Architecture">AL6 (proposal)</td></tr>
+<tr><th>Make changes on its own, under controlled criteria</th><td data-c="Architecture">AL7 (proposal)</td></tr>
+<tr><th>Find and prevent failures</th><td data-c="Architecture">Watchman and Caretaker (routines that watch and fix)</td></tr>
+<tr><th>Independent evaluation</th><td data-c="Architecture">Critic and checker agents</td></tr>
+<tr><th>Learn from mistakes</th><td data-c="Architecture">falhas.md and lessons.md (logs of mistakes and lessons)</td></tr>
+<tr><th>Test without risking what's live</th><td data-c="Architecture">Quarantine (isolated area)</td></tr>
+<tr><th>Switch engines and models</th><td data-c="Architecture">EngineBridge (a bridge between engines)</td></tr>
+</tbody></table></div>
+<h3 style="margin:22px 0 10px">What we would add to AL6 and AL7</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Mechanism</th><th>What it's for</th></tr></thead><tbody>
+<tr><th>Calibrated evaluator</th><td data-c="What it's for">Learn from what you approve and reject</td></tr>
+<tr><th>Low-ambition detector</th><td data-c="What it's for">Find systems that just repeat the old process</td></tr>
+<tr><th>Useless-work detector</th><td data-c="What it's for">Cut activity with no measurable value</td></tr>
+<tr><th>Extreme-goal explorer</th><td data-c="What it's for">Test 10×, 50×, or 100× improvements</td></tr>
+<tr><th>Multidisciplinary reviewer</th><td data-c="What it's for">Look at the problem from several fields</td></tr>
+<tr><th>Rechecking limitations</th><td data-c="What it's for">Use a new model to retry what didn't work before</td></tr>
+</tbody></table></div>
+<p>In the proposal, AL6 generates ideas and experiments. AL7 would only apply changes that meet the criteria, with testing, quarantine, and a way to undo them.</p>
+</div>
+
+<div class="questao">
+<h3 class="q-tit"><span>4</span>Where is this headed in 2027?</h3>
+<img class="q-foto" alt="A track that starts at a conversation and reaches a workshop that reorganizes itself" height="505" loading="lazy" src="../assets/q-4.jpg" width="900">
+<p>This is our reading of where things are going, not a proven timeline.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Period</th><th>AI as…</th></tr></thead><tbody>
+<tr><th>2023–2024</th><td data-c="Role">an assistant: you ask, it answers</td></tr>
+<tr><th>2025</th><td data-c="Role">a doer: it gets tasks and uses tools</td></tr>
+<tr><th>2026</th><td data-c="Role">an autonomous system: it gets processes and goals</td></tr>
+<tr><th>2027+</th><td data-c="Role">an evolving system: it proposes improvements, tests them, and evolves under set criteria</td></tr>
+</tbody></table></div>
+<p>The goal is to take people out of the hands-on work without taking away their control. The next leap, in our view, is finding better ways to work, including stopping work that should never have existed.</p>
+<p><a class="btn ghost" href="../../kit/../guia/assets/ambicao-e-autonomia-ia.pdf" download>Download the analysis as a PDF (in Portuguese)</a></p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o guia, a página de praticar, o PDF e o calibrador não chamam IA nem API -->
+
+
+
+
+
+<section id="quanto-custa"><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>The kit is free. The AI is the one you already have</h2>
+<p class="sub">The guide, the practice page, the PDF, and the calibrator are free and don't call any AI or paid service. For the exercises, you paste the prompt into the AI you already use, on the plan you already have. That service sets the rules and the price, so check its official website.</p>
+</div></section>
+
+
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>You need</h3>
+<ul class="lista sim">
+<li><div><strong>A web browser.</strong><span>To read the guide and use the practice page.</span></div></li>
+<li><div><strong>A chat AI.</strong><span>The one you already use.</span></div></li>
+<li><div><strong>Just for the calibrator: Python 3.</strong><span>A free program. Your AI can help you install it, if you say yes.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>The kit doesn't promise</h3>
+<ul class="lista">
+<li><div><strong>Saving time or money.</strong><span>You measure that in your own work.</span></div></li>
+<li><div><strong>Working on its own.</strong><span>It has no AI or bot of its own: it builds prompts.</span></div></li>
+<li><div><strong>A perfect judge.</strong><span>You still make the call.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you turn small requests into goals that the AI can pursue and you can check. To do that, you get everything below, free, in one place.</p>
+<div class="duas">
+<div class="bloco"><h3>For practice</h3><ul class="lista sim">
+<li><div><strong><a href="../../kit/../praticar/?l=en">Practice page</a></strong><span>six fill-in-and-copy exercises; once downloaded, it opens without internet.</span></div></li>
+<li><div><strong>Judge calibrator</strong><span>compares your scores with the AI's, saves test items, and builds the adjustment prompt.</span></div></li>
+<li><div><strong>Sample spreadsheet</strong><span>nine scored titles for you to try out.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>And what comes with it</h3><ul class="lista sim">
+<li><div><strong>PDF analysis</strong><span>our take on the conversation, including where we disagree.</span></div></li>
+<li><div><strong>Playbook</strong><span>how to build the same kit starting from an empty folder.</span></div></li>
+<li><div><strong>Tests</strong><span>they check the calibrator and the practice page.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Get the kit</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Think of a job you ask for or do every week.</p></li>
+<li><p>Copy the prompt, paste it into your AI, and write the job where shown.</p></li>
+<li><p>Answer its questions and check the plan. Then move on to the <a href="../../kit/../praticar/?l=en">practice page</a>.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Just copy it and fill in the job.</p>
+<button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">I want to practice handing off a goal instead of a task. The job I do over and over is: (write it here).
+Ask whatever you need to find the goal behind it. Then tell me what you would need access to,
+how we will know it worked, and what you can't change without asking me.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<p style="margin-top:20px"><a class="btn" href="../../kit/../praticar/?l=en">Practice the 6 exercises</a> <a class="btn ghost" href="../../kit/../guia/assets/ambicao-e-autonomia-ia.pdf" download>Download the PDF (in Portuguese)</a></p>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to understand it, with no install?</h3><p class="mut">Read the guide and use the practice page.</p></div>
+<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer. The repository is <a href="https://github.com/inematds/ia-na-pratica" target="_blank" rel="noopener">github.com/inematds/ia-na-pratica</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands are in the <a href="https://github.com/inematds/ia-na-pratica/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/ia-na-pratica/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+
+
+
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>What you can check in the kit</h2>
+<div class="numeros">
+<div class="numero"><b>6</b><span>exercises on the practice page, counted on December 26, 2026.</span></div>
+<div class="numero"><b>6 of 6</b><span>automated kit tests passing on December 26, 2026.</span></div>
+<div class="numero"><b>9</b><span>titles in the sample spreadsheet; 3 are set aside for testing.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Source: the repository files. Nothing here measures how much users gain.</p>
+</div></section>
+
+
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>Not for the exercises. The calibrator runs with one command, which is in the README, and your AI can run it for you.</p></details>
+<details><summary>Does the page save what I write?</summary><p>It doesn't send anything. What you paste into your AI follows that service's rules. So don't paste secrets or customer data without permission.</p></details>
+<details><summary>Do I need a specific model?</summary><p>No. The prompts are plain text and work with any chat AI. The quality of the answers varies.</p></details>
+<details><summary>Is this Anthropic's method?</summary><p>No. It's our own analysis, based on a conversation with Felix. The guide and the kit are not official.</p></details>
+<details><summary>What language is the PDF in?</summary><p>Portuguese.</p></details>
+</div>
+</div></div></section>
+
+
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>What task are you still handing off one by one that could already be a goal?</h2>
+<p>The guide and the AI in practice kit are free on inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and start</a></div>
+<p class="tresv"><a href="../../kit/../praticar/?l=en">Practice now</a> <span>·</span> <a href="https://github.com/inematds/ia-na-pratica/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> <span>·</span> <a href="https://github.com/inematds/ia-na-pratica" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>AI in practice · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/ia-na-pratica" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay", "proximo": "Next: ", "voltar": "Back: ", "pegar": "Get the kit", "ainda": "Not quite. "};
+(function(){
+  var K='ia-na-pratica-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>

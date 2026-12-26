@@ -1,0 +1,76 @@
+{
+ "titulo": "Practice with your own task",
+ "intro": "Six exercises. Fill them in with some work of your own, copy the prompt and paste it into your AI. Nothing leaves your computer and nothing is sent by this page.",
+ "guia": "Back to the guide",
+ "copiar": "Copy the prompt",
+ "copiado": "Copied",
+ "falta": "Fill in the fields to build your prompt.",
+ "conferir": "After the AI replies, check",
+ "exemplo": "See a filled-in example",
+ "exercicios": [
+  {
+   "nome": "1. From task to goal",
+   "para": "Stop being the queue: say what you want to happen, not the next fix.",
+   "campos": [
+    {"id": "tarefa", "rotulo": "What you ask for today, over and over", "exemplo": "fix the error a customer reported yesterday on the form"},
+    {"id": "objetivo", "rotulo": "What you actually want to happen", "exemplo": "no quote request ever gets lost"},
+    {"id": "acesso", "rotulo": "What the AI needs access to for that", "exemplo": "the error logs, the website code and a test environment"}
+   ],
+   "modelo": "My goal is: {objetivo}.\nToday I ask for this, one at a time: {tarefa}.\nI don't want to be the queue anymore. Investigate the causes, propose how to prevent them and say what you need access to. I can give you: {acesso}.\nBefore changing anything, show me the plan and how we will know it worked.",
+   "conferir": ["Does the answer talk about causes and prevention, not just the latest error?", "Did it say how to measure whether the goal was reached?"]
+  },
+  {
+   "nome": "2. Extreme target, with a brake",
+   "para": "A small target gets you a tweak. A very big target forces you to rethink the approach. The brake prevents shortcuts.",
+   "campos": [
+    {"id": "coisa", "rotulo": "What you want to improve", "exemplo": "the time it takes to open the pricing page"},
+    {"id": "hoje", "rotulo": "Where it stands today", "exemplo": "10 seconds"},
+    {"id": "meta", "rotulo": "The target that sounds like too much", "exemplo": "200 milliseconds"},
+    {"id": "intocavel", "rotulo": "What must not break", "exemplo": "the form, security and the approved copy"}
+   ],
+   "modelo": "I want to improve {coisa}. Today: {hoje}. Target: {meta}. Treat the target as reasonable and think from scratch, including replacing the whole approach.\nThis must not break: {intocavel}.\nDo not change the tests or the way of measuring. Work on a copy. When you finish, show the measurement before and after, what was removed and what you could not achieve.",
+   "conferir": ["Were the before and after measurements taken the same way?", "Did anything disappear to make the number look better?"]
+  },
+  {
+   "nome": "3. The judge is not the maker",
+   "para": "Open a NEW conversation for this prompt. Whoever wrote something tends to approve their own work.",
+   "campos": [
+    {"id": "trabalho", "rotulo": "What is going to be evaluated", "exemplo": "the payment reminder email pasted below"},
+    {"id": "bom", "rotulo": "What good means, stated in a way that can be checked", "exemplo": "the customer understands the amount, the date and how to pay within 20 seconds, without feeling accused"}
+   ],
+   "modelo": "You did not do this work. Your role is to find where it fails.\nWork: {trabalho}\nIt only passes if: {bom}\nAnswer PASS or FAIL. For each flaw, quote the passage and say what you would change. If a criterion cannot be checked, say so, do not assume.",
+   "conferir": ["Did the judge quote passages, or just give an opinion?", "Is there a test that needs no opinion (a calculation, a link that opens, a program that runs)? Use it first."]
+  },
+  {
+   "nome": "4. Teach the judge with your scores",
+   "para": "Taste is hard to explain with rules. It is explained with examples: you give a score, the AI gives a score, neither one seeing the other's.",
+   "campos": [
+    {"id": "tipo", "rotulo": "The kind of thing that will be evaluated", "exemplo": "video titles"},
+    {"id": "notas", "rotulo": "Paste examples of yours: item, score from 0 to 10 and reason", "exemplo": "A: 8, states the benefit\nB: 3, pretty and says nothing\nC: 4, promises what it doesn't deliver\nD: 9, short and clear", "longo": true}
+   ],
+   "modelo": "I want you to evaluate {tipo} the way I do. These are examples with my score and the reason:\n{notas}\nSummarize my standard in up to 8 rules. Then I will send new items WITHOUT my score: give yours, and only then will I reveal mine so you can adjust the rules.",
+   "conferir": ["Set aside a few items the judge has never seen: they are how you measure whether it learned.", "If you have a spreadsheet, use kit/calibrar.py: it sets the test items aside on its own."]
+  },
+  {
+   "nome": "5. A verb instead of a noun",
+   "para": "“A presentation” doesn't say what it is for. And instead of “act as an expert”, ask for what the expert would do. Bring in other fields too.",
+   "campos": [
+    {"id": "coisa", "rotulo": "The noun you would ask for", "exemplo": "a quarterly presentation"},
+    {"id": "verbos", "rotulo": "What it needs to DO to the people who receive it", "exemplo": "get busy people to believe in the cause behind the sales figures and decide in 30 minutes"},
+    {"id": "areas", "rotulo": "Two fields outside your own", "exemplo": "journalism and motion design"}
+   ],
+   "modelo": "I don't just want {coisa}. I need something that can {verbos}.\nBefore making it, say whether this is the best format for that or whether there is another.\nThen look at the problem through what is known in {areas}: what would each one see that I didn't? Bring the problems first, the solutions after.",
+   "conferir": ["Did the AI question the format?", "Did the other fields bring up a new problem, or just decoration?"]
+  },
+  {
+   "nome": "6. Cut the work that only looks productive",
+   "para": "Reports, dashboards and meetings that nobody uses are still waste, even when done in one minute.",
+   "campos": [
+    {"id": "lista", "rotulo": "What you or the AI produce every week", "exemplo": "12-page weekly report, visitor dashboard, summary of every meeting", "longo": true},
+    {"id": "decide", "rotulo": "The decisions you actually make", "exemplo": "where to invest in ads and who needs help"}
+   ],
+   "modelo": "This is produced every week:\n{lista}\nThe decisions I actually make: {decide}.\nFor each item, say which decision it changes, who read it and what happens if it stops. Mark it as CUT, SHRINK or KEEP. Where you don't know, ask, don't make it up.",
+   "conferir": ["Stop an item marked CUT for two weeks. Did anyone miss it?", "Count what a person no longer had to do, not what was produced."]
+  }
+ ]
+}

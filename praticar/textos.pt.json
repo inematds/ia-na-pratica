@@ -1,0 +1,76 @@
+{
+ "titulo": "Pratique com a sua tarefa",
+ "intro": "Seis exercícios. Preencha com um trabalho seu, copie o pedido e cole na sua IA. Nada sai do seu computador e nada é enviado por esta página.",
+ "guia": "Voltar ao guia",
+ "copiar": "Copiar o pedido",
+ "copiado": "Copiado",
+ "falta": "Preencha os campos para montar o seu pedido.",
+ "conferir": "Depois que a IA responder, confira",
+ "exemplo": "Ver um exemplo preenchido",
+ "exercicios": [
+  {
+   "nome": "1. Da tarefa ao objetivo",
+   "para": "Pare de ser a fila: diga o que quer que aconteça, não o próximo conserto.",
+   "campos": [
+    {"id": "tarefa", "rotulo": "O que você pede hoje, repetidas vezes", "exemplo": "corrigir o erro que o cliente mandou ontem no formulário"},
+    {"id": "objetivo", "rotulo": "O que você quer que aconteça de verdade", "exemplo": "nenhum pedido de orçamento se perder"},
+    {"id": "acesso", "rotulo": "O que a IA precisa acessar para isso", "exemplo": "os registros de erro, o código do site e um ambiente de teste"}
+   ],
+   "modelo": "Meu objetivo é: {objetivo}.\nHoje eu peço, um de cada vez: {tarefa}.\nNão quero mais ser a fila. Investigue as causas, proponha como prevenir e diga o que precisa de acesso. Eu posso dar: {acesso}.\nAntes de mudar qualquer coisa, mostre o plano e como vamos saber que funcionou.",
+   "conferir": ["A resposta fala de causa e prevenção, não só do último erro?", "Ela disse como medir se o objetivo foi atingido?"]
+  },
+  {
+   "nome": "2. Meta extrema, com freio",
+   "para": "Uma meta pequena rende um ajuste. Uma meta muito grande força a repensar o caminho. O freio impede o atalho.",
+   "campos": [
+    {"id": "coisa", "rotulo": "O que você quer melhorar", "exemplo": "o tempo para abrir a página de preços"},
+    {"id": "hoje", "rotulo": "Quanto é hoje", "exemplo": "10 segundos"},
+    {"id": "meta", "rotulo": "A meta que parece exagero", "exemplo": "200 milissegundos"},
+    {"id": "intocavel", "rotulo": "O que não pode quebrar", "exemplo": "o formulário, a segurança e os textos aprovados"}
+   ],
+   "modelo": "Quero melhorar {coisa}. Hoje: {hoje}. Meta: {meta}. Considere a meta razoável e pense do zero, inclusive trocando o caminho inteiro.\nNão pode quebrar: {intocavel}.\nNão altere os testes nem a forma de medir. Trabalhe em uma cópia. Ao terminar, mostre a medição antes e depois, o que foi removido e o que não conseguiu.",
+   "conferir": ["A medição antes e depois foi feita do mesmo jeito?", "Alguma coisa sumiu para o número melhorar?"]
+  },
+  {
+   "nome": "3. Quem julga não é quem fez",
+   "para": "Abra uma conversa NOVA para este pedido. Quem escreveu tende a aprovar o próprio trabalho.",
+   "campos": [
+    {"id": "trabalho", "rotulo": "O que vai ser avaliado", "exemplo": "o e-mail de cobrança colado abaixo"},
+    {"id": "bom", "rotulo": "O que é bom, dito de um jeito que dá para conferir", "exemplo": "o cliente entende o valor, a data e como pagar em 20 segundos, sem se sentir acusado"}
+   ],
+   "modelo": "Você não fez este trabalho. Seu papel é achar onde ele falha.\nTrabalho: {trabalho}\nSó passa se: {bom}\nResponda PASSA ou NÃO PASSA. Para cada falha, cite o trecho e diga o que mudaria. Se não der para conferir um critério, diga que não deu, não presuma.",
+   "conferir": ["O juiz citou trechos, ou só deu opinião?", "Existe um teste que dispense opinião (um cálculo, um link que abre, um programa que roda)? Use-o primeiro."]
+  },
+  {
+   "nome": "4. Ensine o juiz com as suas notas",
+   "para": "Gosto não se explica bem em regra. Explica-se com exemplos: você dá nota, a IA dá nota, cada uma sem ver a outra.",
+   "campos": [
+    {"id": "tipo", "rotulo": "O tipo de coisa que vai ser avaliada", "exemplo": "títulos de vídeo"},
+    {"id": "notas", "rotulo": "Cole exemplos seus: item, nota de 0 a 10 e motivo", "exemplo": "A: 8, diz o ganho\nB: 3, bonito e não diz nada\nC: 4, promete o que não entrega\nD: 9, curto e claro", "longo": true}
+   ],
+   "modelo": "Quero que você avalie {tipo} como eu avalio. Estes são exemplos com a minha nota e o motivo:\n{notas}\nResuma a minha régua em até 8 regras. Depois eu mando itens novos SEM a minha nota: dê a sua, e só então eu revelo a minha para você ajustar as regras.",
+   "conferir": ["Guarde alguns itens que o juiz nunca viu: é neles que se mede se ele aprendeu.", "Com planilha, use kit/calibrar.py: ele separa os itens de teste sozinho."]
+  },
+  {
+   "nome": "5. Verbo no lugar do substantivo",
+   "para": "“Uma apresentação” não diz para quê. E em vez de “aja como um especialista”, peça o que o especialista faria. Traga também outras áreas.",
+   "campos": [
+    {"id": "coisa", "rotulo": "O substantivo que você pediria", "exemplo": "uma apresentação do trimestre"},
+    {"id": "verbos", "rotulo": "O que isso precisa FAZER com quem recebe", "exemplo": "fazer pessoas ocupadas acreditarem na causa das vendas e decidirem em 30 minutos"},
+    {"id": "areas", "rotulo": "Duas áreas de fora da sua", "exemplo": "jornalismo e design de movimento"}
+   ],
+   "modelo": "Não quero apenas {coisa}. Preciso de algo que consiga {verbos}.\nAntes de fazer, diga se este é o melhor formato para isso ou se há outro.\nDepois olhe o problema pelo que se sabe em {areas}: o que cada uma veria que eu não vi? Traga os problemas primeiro, as soluções depois.",
+   "conferir": ["A IA questionou o formato?", "As outras áreas trouxeram um problema novo, ou só enfeite?"]
+  },
+  {
+   "nome": "6. Corte o trabalho que só parece produtivo",
+   "para": "Relatório, painel e reunião que ninguém usa continuam sendo desperdício, mesmo feitos em um minuto.",
+   "campos": [
+    {"id": "lista", "rotulo": "O que você ou a IA produzem toda semana", "exemplo": "relatório semanal de 12 páginas, painel de visitas, resumo de cada reunião", "longo": true},
+    {"id": "decide", "rotulo": "As decisões que você de fato toma", "exemplo": "onde investir em anúncio e quem precisa de ajuda"}
+   ],
+   "modelo": "Isto é produzido toda semana:\n{lista}\nAs decisões que eu de fato tomo: {decide}.\nPara cada item, diga qual decisão ele muda, quem leu e o que acontece se ele parar. Marque como CORTAR, ENCOLHER ou MANTER. Onde você não souber, pergunte, não invente.",
+   "conferir": ["Pare um item marcado CORTAR por duas semanas. Alguém sentiu falta?", "Conte o que deixou de ser feito por uma pessoa, não o que foi produzido."]
+  }
+ ]
+}
