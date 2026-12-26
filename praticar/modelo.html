@@ -55,6 +55,8 @@ function desenhar() {
   const t = T[lang];
   document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   $("titulo").textContent = t.titulo;
+  document.title = t.titulo + " — INEMA";
+  $("tema").setAttribute("aria-label", {pt:"tema",en:"theme",es:"tema"}[lang]);
   $("intro").textContent = t.intro;
   $("guia").textContent = t.guia;
   $("guia").href = lang === "pt" ? "../guia/" : "../guia/" + lang + "/";

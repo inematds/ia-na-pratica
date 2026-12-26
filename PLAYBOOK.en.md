@@ -36,7 +36,7 @@ Test: `python3 praticar/montar.py && xdg-open praticar/index.html`
 Prompt:
 > Create `kit/calibrar.py` (standard library only): it reads `item,sua_nota,nota_ia,motivo`, holds out every third line, measures hits within 1 point and the bias, and prints an adjustment prompt with the five largest deviations, without any held-out item.
 
-Test: `python3 kit/calibrar.py kit/notas-exemplo.csv`
+Test: `python3 kit/calibrar.py kit/notas-exemplo.csv --lang en`
 
 ### 2.4 Tests
 `python3 -m unittest discover -s tests` → `OK`. One test proves that a held-out item never appears in the prompt.

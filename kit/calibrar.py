@@ -50,33 +50,53 @@ def medir(linhas):
             "vies": sum(difs) / len(difs)}
 
 
-def pedido_de_ajuste(treino, regua):
+T = {
+    "pt": {"voce": "Você está aprendendo a avaliar como eu avalio.", "bom": "O que é bom, para mim: ",
+           "longe": "Onde a sua nota ficou mais longe da minha:", "item": "- {item}: eu dei {sua:g}, você deu {ia:g}. Meu motivo: {motivo}",
+           "sem": "(não escrevi)", "pede": ["Para cada um, diga onde você errou e por quê.", "Depois reescreva a sua régua em até 8 regras que eu consiga ler.",
+           "Não mude a minha nota e não invente critério que meus motivos não sustentam."],
+           "itens": "Itens: {n} ({a} para ajustar, {r} reservados para teste)", "ajuste": "Ajuste: {p} de {n} a até 1 ponto da sua nota",
+           "teste": "Teste (reservados): {p} de {n} a até 1 ponto da sua nota", "juiz": "Nos reservados o juiz é {s} que você ({v:+.1f} ponto)",
+           "mais": "mais generoso", "menos": "mais duro", "igual": "igual", "colar": "----- PEDIDO PARA COLAR NO JUIZ -----"},
+    "en": {"voce": "You are learning to grade the way I grade.", "bom": "What good means to me: ",
+           "longe": "Where your grade was furthest from mine:", "item": "- {item}: I gave {sua:g}, you gave {ia:g}. My reason: {motivo}",
+           "sem": "(not written)", "pede": ["For each one, say where you went wrong and why.", "Then rewrite your rubric in at most 8 rules I can read.",
+           "Do not change my grade and do not invent criteria my reasons do not support."],
+           "itens": "Items: {n} ({a} to adjust, {r} held out for testing)", "ajuste": "Adjustment: {p} of {n} within 1 point of your grade",
+           "teste": "Test (held out): {p} of {n} within 1 point of your grade", "juiz": "On held-out items the judge is {s} you ({v:+.1f} point)",
+           "mais": "more generous than", "menos": "harsher than", "igual": "the same as", "colar": "----- PROMPT TO PASTE INTO THE JUDGE -----"},
+    "es": {"voce": "Estás aprendiendo a evaluar como yo evalúo.", "bom": "Lo que es bueno, para mí: ",
+           "longe": "Donde tu nota quedó más lejos de la mía:", "item": "- {item}: yo puse {sua:g}, tú pusiste {ia:g}. Mi motivo: {motivo}",
+           "sem": "(no lo escribí)", "pede": ["Para cada uno, di dónde te equivocaste y por qué.", "Después reescribe tu criterio en 8 reglas como máximo que yo pueda leer.",
+           "No cambies mi nota ni inventes criterios que mis motivos no respalden."],
+           "itens": "Ítems: {n} ({a} para ajustar, {r} reservados para prueba)", "ajuste": "Ajuste: {p} de {n} a 1 punto o menos de tu nota",
+           "teste": "Prueba (reservados): {p} de {n} a 1 punto o menos de tu nota", "juiz": "En los reservados el juez es {s} que tú ({v:+.1f} punto)",
+           "mais": "más generoso", "menos": "más duro", "igual": "igual", "colar": "----- INSTRUCCIÓN PARA PEGAR EN EL JUEZ -----"},
+}
+
+
+def pedido_de_ajuste(treino, regua, lang="pt"):
+    t = T[lang]
     piores = sorted(treino, key=lambda x: -abs(x["ia"] - x["sua"]))[:5]
-    partes = ["Você está aprendendo a avaliar como eu avalio.",
-              f"O que é bom, para mim: {regua}", "",
-              "Onde a sua nota ficou mais longe da minha:"]
+    partes = [t["voce"], t["bom"] + regua, "", t["longe"]]
     for x in piores:
-        partes.append(f"- {x['item']}: eu dei {x['sua']:g}, você deu {x['ia']:g}. "
-                      f"Meu motivo: {x['motivo'] or '(não escrevi)'}")
-    partes += ["",
-               "Para cada um, diga onde você errou e por quê.",
-               "Depois reescreva a sua régua em até 8 regras que eu consiga ler.",
-               "Não mude a minha nota e não invente critério que meus motivos não sustentam."]
-    return "\n".join(partes)
+        partes.append(t["item"].format(item=x["item"], sua=x["sua"], ia=x["ia"], motivo=x["motivo"] or t["sem"]))
+    return "\n".join(partes + [""] + t["pede"])
 
 
-def relatorio(linhas, regua):
+def relatorio(linhas, regua, lang="pt"):
+    t = T[lang]
     treino, reserva = separar(linhas)
-    t, r = medir(treino), medir(reserva)
-    sentido = "mais generoso" if r["vies"] > 0 else "mais duro" if r["vies"] < 0 else "igual"
+    a, r = medir(treino), medir(reserva)
+    sentido = t["mais"] if r["vies"] > 0 else t["menos"] if r["vies"] < 0 else t["igual"]
     return "\n".join([
-        f"Itens: {len(linhas)} ({t['n']} para ajustar, {r['n']} reservados para teste)",
-        f"Ajuste: {t['perto']} de {t['n']} a até 1 ponto da sua nota",
-        f"Teste (reservados): {r['perto']} de {r['n']} a até 1 ponto da sua nota",
-        f"Nos reservados o juiz é {sentido} que você ({r['vies']:+.1f} ponto)",
+        t["itens"].format(n=len(linhas), a=a["n"], r=r["n"]),
+        t["ajuste"].format(p=a["perto"], n=a["n"]),
+        t["teste"].format(p=r["perto"], n=r["n"]),
+        t["juiz"].format(s=sentido, v=r["vies"]),
         "",
-        "----- PEDIDO PARA COLAR NO JUIZ -----",
-        pedido_de_ajuste(treino, regua),
+        t["colar"],
+        pedido_de_ajuste(treino, regua, lang),
     ])
 
 
@@ -84,9 +104,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Calibra um juiz de IA com as suas notas.")
     ap.add_argument("csv")
     ap.add_argument("--regua", default="(escreva aqui em uma frase)")
+    ap.add_argument("--lang", choices=sorted(T), default="pt")
     a = ap.parse_args(argv)
     try:
-        print(relatorio(ler(a.csv), a.regua))
+        print(relatorio(ler(a.csv), a.regua, a.lang))
     except (OSError, ValueError) as e:
         print(f"erro: {e}", file=sys.stderr)
         return 1

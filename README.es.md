@@ -46,7 +46,7 @@ Requisitos previos: navegador para la página de práctica; Python 3 (sin biblio
 ```bash
 git clone https://github.com/inematds/ia-na-pratica && cd ia-na-pratica
 xdg-open praticar/index.html                       # en macOS: open praticar/index.html
-python3 kit/calibrar.py kit/notas-exemplo.csv --regua "o título diz o ganho"
+python3 kit/calibrar.py kit/notas-exemplo.csv --lang es --regua "o título diz o ganho"
 python3 -m unittest discover -s tests
 ```
 

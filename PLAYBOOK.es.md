@@ -36,7 +36,7 @@ Prueba: `python3 praticar/montar.py && xdg-open praticar/index.html`
 Prompt:
 > Crea `kit/calibrar.py` (solo biblioteca estándar): lee `item,sua_nota,nota_ia,motivo`, reserva cada tercera línea, mide los aciertos con hasta 1 punto de diferencia y el sesgo, e imprime un pedido de ajuste con las cinco mayores desviaciones, sin ningún elemento reservado.
 
-Prueba: `python3 kit/calibrar.py kit/notas-exemplo.csv`
+Prueba: `python3 kit/calibrar.py kit/notas-exemplo.csv --lang es`
 
 ### 2.4 Pruebas
 `python3 -m unittest discover -s tests` → `OK`. Una prueba demuestra que un elemento reservado nunca aparece en el pedido.
