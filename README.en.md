@@ -14,6 +14,8 @@ Full guide: **https://inematds.github.io/ia-na-pratica/guia/en/**
 
 Practice now: **https://inematds.github.io/ia-na-pratica/praticar/?l=en** · [Download the analysis as a PDF (in Portuguese)](guia/assets/ambicao-e-autonomia-ia.pdf) · [Build from scratch (playbook)](PLAYBOOK.en.md)
 
+🎬 Vídeo: https://www.youtube.com/watch?v=8nr99uGC_1A
+
 ## Prompt to paste into your AI
 
 ```text

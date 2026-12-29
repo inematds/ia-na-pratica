@@ -14,6 +14,8 @@ Guia completo: **https://inematds.github.io/ia-na-pratica/guia/**
 
 Praticar agora: **https://inematds.github.io/ia-na-pratica/praticar/** · [Baixar a análise em PDF](guia/assets/ambicao-e-autonomia-ia.pdf) · [Construir do zero (playbook)](PLAYBOOK.md)
 
+🎬 Vídeo: https://www.youtube.com/watch?v=8nr99uGC_1A
+
 ## Pedido para colar na sua IA
 
 ```text
